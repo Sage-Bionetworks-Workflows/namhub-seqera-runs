@@ -1,0 +1,55 @@
+# Every run of the project. A run's params file is params/<run>.yml and its samplesheet
+# samplesheets/<run>.csv; outdir is under s3://complementaire-project-tower-bucket/outputs/.
+
+# Conversions: one nf-sra2fastq run per source accession, before anything that reads its FASTQs.
+sra2fastq_gse195688:
+  pipeline: nf-sra2fastq@v0.2.0
+  dataset: GSE195688
+  outdir: sra2fastq_gse195688
+
+sra2fastq_gse260926:
+  pipeline: nf-sra2fastq@v0.2.0
+  dataset: GSE260926
+  outdir: sra2fastq_gse260926
+
+sra2fastq_gse267139:
+  pipeline: nf-sra2fastq@v0.2.0
+  dataset: GSE267139
+  outdir: sra2fastq_gse267139
+
+sra2fastq_gse268877:
+  pipeline: nf-sra2fastq@v0.2.0
+  dataset: GSE268877
+  outdir: sra2fastq_gse268877
+
+rnaseq:
+  pipeline: nf-core/rnaseq@3.26.0
+  presets: [GRCh38-sage-igenomes]
+  dataset: GSE195688
+  outdir: rnaseq_GRCh38
+  after: [sra2fastq_gse195688]
+
+atacseq:
+  pipeline: nf-core/atacseq@2.1.2
+  dataset: GSE195688
+  outdir: atacseq_GRCh38
+  config: [conf/macs2_nolambda.config]
+  after: [sra2fastq_gse195688]
+
+scrnaseq:
+  pipeline: nf-core/scrnaseq@4.2.0
+  dataset: GSE267139
+  outdir: scrnaseq_GRCh38
+  after: [sra2fastq_gse267139]
+
+scrnaseq_arc:
+  pipeline: nf-core/scrnaseq@55bb03934113e36e930d10f8e589cf50520c0ca7
+  dataset: GSE260926
+  outdir: multiome_GRCh38
+  after: [sra2fastq_gse260926]
+
+scdownstream:
+  pipeline: nf-core/scdownstream@31e5ae85c64ff2d79479ad2dc4b84567b08c76e8
+  dataset: GSE267139
+  outdir: scdownstream
+  after: [scrnaseq]

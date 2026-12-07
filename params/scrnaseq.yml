@@ -1,0 +1,24 @@
+# nf-core/scrnaseq, 10x 3' gene expression through Cell Ranger.
+#
+# Mirrors the live `ntap_add5_scrnaseq` entry in orca-recipes' DAG factory: same pipeline, same
+# aligner, same CellBender step, on the current release instead of 4.1.0.
+#
+# `input` and `outdir` are not here: the harness supplies them.
+
+aligner: cellranger
+
+# v3, not the 10XV2 the NTAP entry uses. Read from the GSE267139 records: 16 bp barcode +
+# 12 bp UMI. The barcode read is 150 bp because the lab sequenced it long; Cell Ranger uses the
+# first 28 bases.
+protocol: 10XV3
+genome: GRCh38
+
+# 10x references are not in sage-igenomes. This is NTAP's copy, the same path the live
+# `ntap_add5_scrnaseq` entry reads (orca-recipes dags/bdf_poc_configs.yaml), used in place rather
+# than duplicated onto this workspace's bucket. It needs cross-account read on
+# ntap-add5-project-tower-bucket; without it the run fails resolving this path, and the reference
+# has to be copied to s3://complementaire-project-tower-bucket/reference/10x_references/ instead.
+cellranger_index: s3://ntap-add5-project-tower-bucket/reference/10x_references/refdata-gex-GRCh38-2020-A
+
+# CellBender is what the NTAP entry treats as the scRNA-seq product, so it stays on.
+skip_cellbender: false

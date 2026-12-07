@@ -1,0 +1,26 @@
+name: namhub
+workspace: complementaire-project
+synapse_project: syn78863078
+prefixes:
+  samplesheets: samplesheets/namhub-processing
+  outputs: outputs
+  tests: test-outputs
+catalog:
+  repository: https://github.com/Sage-Bionetworks-Workflows/test-seqera-catalog
+  ref: v0.1.0
+wiki:
+  introduction: |
+    Public GEO deposits from two Complement-ARIE Technology Development Centers, run through existing pipelines on Sage's Seqera Platform (workspace `complementaire-project`, `-profile sage`). Each dataset's SRA runs are converted to FASTQ with nf-sra2fastq, then processed by the pipeline for its assay.
+  sections:
+    - title: Conversions
+      description: Read length and size of every FASTQ nf-sra2fastq published.
+      runs: [sra2fastq_*]
+      columns: [dataset, sample, metric, value]
+    - title: "Bulk ATAC-seq: GSE195688, nf-core/atacseq"
+      runs: [atacseq]
+    - title: "Bulk RNA-seq: GSE195688, nf-core/rnaseq"
+      runs: [rnaseq]
+    - title: "scRNA-seq: GSE267139, nf-core/scrnaseq with Cell Ranger"
+      runs: [scrnaseq]
+    - title: "10x Multiome: GSE260926, nf-core/scrnaseq with Cell Ranger ARC"
+      runs: [scrnaseq_arc]

@@ -1,0 +1,5 @@
+# uv's environment, and what `harness seqerakit` writes by default.
+.venv/
+seqerakit/
+
+.DS_Store

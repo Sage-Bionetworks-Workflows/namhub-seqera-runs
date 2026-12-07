@@ -1,0 +1,16 @@
+# nf-core/rnaseq, the STAR+Salmon route, over the catalog's GRCh38-sage-igenomes preset, which
+# runs.yml names: the reference paths, and why there is no star_index and no biotype QC.
+#
+# The route Sage runs (`ntap_add5_rnaseq` in orca-recipes) and the one the lab's timecourse batch
+# ran: STAR to a genome BAM, Salmon to quantify against the transcriptome BAM.
+#
+# `input` and `outdir` are not here: the harness supplies them.
+
+aligner: star_salmon
+
+# The lab's Salmon flags from the GSE195688 data_processing field, less --validateMappings. None
+# is an nf-core default, which is the whole reason this line exists: --gcBias changes the
+# estimates, and --numBootstraps 100 is what makes the inferential replicates the lab's
+# downstream steps could have used. --validateMappings belongs to Salmon's own mapping mode;
+# star_salmon quantifies from STAR's transcriptome BAM, where Salmon rejects it.
+extra_salmon_quant_args: '--gcBias --numBootstraps 100'

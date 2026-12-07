@@ -1,0 +1,21 @@
+# nf-core/scdownstream, doublet annotation only. Optional, and nothing depends on it.
+#
+# plan.md's optional step: annotate doublets on the GSE267139 scRNA-seq library. The lab did no
+# doublet detection, so this is a step a standardized pipeline would add, offered for a look
+# rather than adopted. Its samplesheet, samplesheets/scdownstream.csv, points at the Cell Ranger h5
+# the scrnaseq run wrote to the workspace bucket, which is why runs.yml has it after scrnaseq.
+#
+# `input` and `outdir` are not here: the harness supplies them.
+#
+# What is set here: ambient correction off, doublets scored but not removed, integration
+# skipped so the run stays small, and every absolute per-sample threshold in the samplesheet at
+# its no-op value. What is *not* set is scdownstream's own MAD-based QC, on by default at this
+# commit (the catalog entry gives its defaults), which drops cells before doublets are scored. So
+# this run does not leave the matrix untouched: it applies the pipeline's default QC and then
+# annotates. If it does not run at this commit, it stays recorded as not covered and nothing else
+# changes.
+
+ambient_correction: none
+doublet_detection: scdblfinder
+doublet_removal: false
+integration_methods: ''
