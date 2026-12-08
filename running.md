@@ -114,7 +114,7 @@ Writes `seqerakit/rnaseq/launch.yml`, a SeqeraKit launch file, with `params.json
 
 ## Results in Synapse
 
-Runs and their QC are recorded in the Synapse project [NAMHub processing test](https://www.synapse.org/Synapse:syn78863078), in two tables the harness writes as runs launch and end:
+Runs and their QC are recorded in the Synapse project [ADA processing test](https://www.synapse.org/Synapse:syn78863078), in two tables the harness writes as runs launch and end:
 
 - `runs` (syn78863194): one row per Seqera run, added at launch with the time Seqera received it, and its status and completion time set when it ends.
 - `metrics` (syn78863197): one row per run, sample and metric, loaded when a run succeeds, by the readers the catalog names for its revision: MultiQC's general statistics for the nf-core runs, each Cell Ranger ARC `summary.csv` for `scrnaseq_arc`, and nf-sra2fastq's FASTQ manifest for the conversions. When a run's MultiQC data cannot be found exactly once, nothing is loaded and what is recorded is kept. `threshold`, `passes` and `lab_value` stay empty until a reader fills them.

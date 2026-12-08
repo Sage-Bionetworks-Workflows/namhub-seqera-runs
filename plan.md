@@ -92,7 +92,7 @@ Ranger ARC path parses.
 - **Runs, params and samplesheets** for each run: `runs.yml`, `params/` and `samplesheets/`,
   launched and recorded with sage-seqera-harness. A params file carries the run's science params
   only; what is true of a pipeline at Sage is in the catalog.
-- **nf-namhub-processing's pipeline**: `main.nf`, one process per step under `modules/local/`,
+- **nf-ada-processing's pipeline**: `main.nf`, one process per step under `modules/local/`,
   `nextflow_schema.json`, the `test` profile and CI, running the four scripts in `bin/` listed per
   phase.
 - **`multiqc/multiqc_config.yml`**: the cross-assay report configuration, which the `report`
@@ -218,10 +218,10 @@ All made by the maintainer. None open.
 - **The repository moves to a Sage GitHub organization** and follows the conventions of `Sage-Bionetworks-Workflows` repositories: Apache-2.0 `LICENSE`, `.github/CODEOWNERS`, a pull request template, pre-commit hygiene hooks, and a CI workflow.
 - **The four nf-core pipelines run unforked** (`rnaseq` 3.26.0, `atacseq` 2.1.2, `scrnaseq` 4.2.0, and `scdownstream` at its pinned commit), launched with sage-seqera-harness.
 - **Multiome counting is `nf-core/scrnaseq --aligner cellrangerarc`**, so Seqera runs it like the other nf-core pipelines.
-- **The scripts become one small Nextflow pipeline in nf-namhub-processing**, hand-written in the style of `nf-synapse`: `main.nf` chooses a workflow by `params.entry`, each step is a process under `modules/local/`, and `nextflow_schema.json` gives Seqera a launch form.
+- **The scripts become one small Nextflow pipeline in nf-ada-processing**, hand-written in the style of `nf-synapse`: `main.nf` chooses a workflow by `params.entry`, each step is a process under `modules/local/`, and `nextflow_schema.json` gives Seqera a launch form.
 - **Data on Seqera is nf-core test profiles and full data converted from SRA.** Each nf-core pipeline is smoke-tested with `-profile test,sage`. Real inputs are the lab's public deposits, converted by nf-sra2fastq onto the workspace bucket and indexed into Synapse, on the full GRCh38 references in `s3://sage-igenomes` and the 10x `2020-A` references. The first real input is GSE195688's two human BMP ATAC replicates, SRR17818474 and SRR17818473, whose FASTQs are indexed into Synapse folder `syn78578643`.
 - **TempO-Seq aligns with hisat2 and counts alignments at MAPQ 60 or above**, as EPA's `CompTox-httrpl` does (`hisat2 --no-spliced-alignment`, `aln_qual=60`).
-- **CI checks this repository against its pinned harness and catalog**, with the harness's `check-project.yml`, and runs the pre-commit checks. nf-namhub-processing's pipeline keeps its own stub runs and nf-test suite.
+- **CI checks this repository against its pinned harness and catalog**, with the harness's `check-project.yml`, and runs the pre-commit checks. nf-ada-processing's pipeline keeps its own stub runs and nf-test suite.
 - **The evidence the repository is written from is held outside it**: the source memos, the Sage surveys and the annotated publications list.
 - Unchanged: human data only; references are Sage's defaults (GRCh38, the 10x `2020-A` builds), not the lab's; bulk RNA-seq runs STAR+Salmon only; bulk ATAC takes two replicates so consensus peaks run; per-cell QC is one R script with one thresholds profile, writing a count table and no filtered object, with ATAC metrics from Signac; doublet annotation is optional; Cell Ranger runs as the lab ran it; TempO-Seq follows EPA's commands and thresholds and reports its QC flag without enforcing it.
 
@@ -230,7 +230,7 @@ All made by the maintainer. None open.
 **Repository layout.**
 
 ```
-namhub-seqera-runs/
+ada-seqera-runs/
   project.yml                              the project, its Results page and its catalog pin
   runs.yml                                 every run
   params/<run>.yml                         each run's science params

@@ -1,6 +1,6 @@
-# namhub-seqera-runs
+# ada-seqera-runs
 
-NAMHub's runs on Sage's Seqera Platform, launched and recorded with [sage-seqera-harness](https://github.com/Sage-Bionetworks-Workflows/sage-seqera-harness). Run every command from this folder, with your Seqera token in `TOWER_ACCESS_TOKEN` and a Synapse login in `~/.synapseConfig`.
+The Advanced Data Analytics team's runs on Sage's Seqera Platform, launched and recorded with [sage-seqera-harness](https://github.com/Sage-Bionetworks-Workflows/sage-seqera-harness). Run every command from this folder, with your Seqera token in `TOWER_ACCESS_TOKEN` and a Synapse login in `~/.synapseConfig`.
 
 ## Running a pipeline
 

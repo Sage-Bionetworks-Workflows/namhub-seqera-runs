@@ -1,5 +1,5 @@
 [project]
-name = "namhub-seqera-runs"
+name = "ada-seqera-runs"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = ["sage-seqera-harness"]
