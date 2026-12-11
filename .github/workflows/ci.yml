@@ -8,7 +8,7 @@ on:
 
 jobs:
   check:
-    uses: Sage-Bionetworks-Workflows/sage-seqera-harness/.github/workflows/check-project.yml@v0.1.0
+    uses: Sage-Bionetworks-Workflows/sage-seqera-harness/.github/workflows/check-project.yml@v0.1.1
 
   pre-commit:
     runs-on: ubuntu-latest

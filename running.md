@@ -117,7 +117,7 @@ Writes `seqerakit/rnaseq/launch.yml`, a SeqeraKit launch file, with `params.json
 Runs and their QC are recorded in the Synapse project [ADA processing test](https://www.synapse.org/Synapse:syn78863078), in two tables the harness writes as runs launch and end:
 
 - `runs` (syn78863194): one row per Seqera run, added at launch with the time Seqera received it, and its status and completion time set when it ends.
-- `metrics` (syn78863197): one row per run, sample and metric, loaded when a run succeeds, by the readers the catalog names for its revision: MultiQC's general statistics for the nf-core runs, each Cell Ranger ARC `summary.csv` for `scrnaseq_arc`, and nf-sra2fastq's FASTQ manifest for the conversions. When a run's MultiQC data cannot be found exactly once, nothing is loaded and what is recorded is kept. `threshold`, `passes` and `lab_value` stay empty until a reader fills them.
+- `metrics` (syn78863197): one row per run, sample and metric, for each run's latest succeeded launch, loaded when that launch succeeds, by the readers the catalog names for its revision: MultiQC's general statistics for the nf-core runs, each Cell Ranger ARC `summary.csv` for `scrnaseq_arc`, and nf-sra2fastq's FASTQ manifest for the conversions. When a run's MultiQC data cannot be found exactly once, nothing is loaded and what is recorded is kept. Loading a launch's metrics replaces those of the run's earlier launches, which stay in `runs`. `threshold`, `passes` and `lab_value` stay empty until a reader fills them.
 
 A recording failure is printed and does not stop a launch.
 
@@ -131,7 +131,7 @@ Brings every run in the table that has not ended up to date with Seqera, recordi
 uv run harness refresh --dry-run
 ```
 
-Reads every recorded run's metrics as `refresh` would and prints where they differ from the `metrics` table (`+` new, `-` gone, `~` changed), writing nothing. `refresh` without `--dry-run` brings every run up to date, ended or not, so a change to a reader or a catalog entry reaches runs already recorded. `uv run harness ended <run ID>` records one run's end and metrics.
+Reads the metrics of each run's latest succeeded launch as `refresh` would and prints where they differ from the `metrics` table (`+` new, `-` gone, `~` changed), writing nothing. `refresh` without `--dry-run` brings every run up to date, ended or not, so a change to a reader or a catalog entry reaches runs already recorded. `uv run harness ended <run ID>` records one run's end and metrics.
 
 ```bash
 uv run harness wiki

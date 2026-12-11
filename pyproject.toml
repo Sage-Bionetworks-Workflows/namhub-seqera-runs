@@ -5,4 +5,4 @@ requires-python = ">=3.13"
 dependencies = ["sage-seqera-harness"]
 
 [tool.uv.sources]
-sage-seqera-harness = { git = "https://github.com/Sage-Bionetworks-Workflows/sage-seqera-harness", tag = "v0.1.0" }
+sage-seqera-harness = { git = "https://github.com/Sage-Bionetworks-Workflows/sage-seqera-harness", tag = "v0.1.1" }
